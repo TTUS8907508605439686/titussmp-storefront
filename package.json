@@ -52,7 +52,8 @@
         }
       ],
       "category": "Utility",
-      "artifactName": "TitusSMP-Supporters-${version}-linux-${arch}.${ext}"
+      "artifactName": "TitusSMP-Supporters-${version}-linux-${arch}.${ext}",
+      "maintainer": "TitusSMP"
     },
     "mac": {
       "target": [
