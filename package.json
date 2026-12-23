@@ -1,7 +1,7 @@
 {
   "name": "titussmp-storefront",
   "version": "1.0.0",
-  "description": "TitusSMP Storefront desktop app",
+  "description": "TitusSMP Supporters desktop app",
   "main": "src/main.js",
   "author": "TitusSMP",
   "license": "UNLICENSED",
@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "net.titussmp.storefront",
-    "productName": "TitusSMP Store",
+    "productName": "TitusSMP Supporters",
     "directories": {
       "output": "dist"
     },
@@ -38,7 +38,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "TitusSMP Store"
+      "shortcutName": "TitusSMP Supporters"
     }
   }
 }
