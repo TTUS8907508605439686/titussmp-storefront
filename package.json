@@ -1,0 +1,44 @@
+{
+  "name": "titussmp-storefront",
+  "version": "1.0.0",
+  "description": "TitusSMP Storefront desktop app",
+  "main": "src/main.js",
+  "author": "TitusSMP",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "net.titussmp.storefront",
+    "productName": "TitusSMP Store",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TitusSMP Store"
+    }
+  }
+}
