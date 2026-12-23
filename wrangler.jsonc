@@ -2,5 +2,11 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "titussmp-supporters",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-22"
+  "compatibility_date": "2026-12-22",
+  "kv_namespaces": [
+    {
+      "binding": "DATA",
+      "id": "a5a70ae0f0a74203a5be56167f9d5a00"
+    }
+  ]
 }
