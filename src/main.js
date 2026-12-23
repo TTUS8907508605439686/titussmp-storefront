@@ -4,7 +4,7 @@ const STORE_URL = "https://app.titussmp.net";
 function createWindow() {
   const win = new BrowserWindow({
     width: 1440, height: 920, minWidth: 900, minHeight: 620,
-    backgroundColor: "#090b12", title: "TitusSMP Store",
+    backgroundColor: "#090b12", title: "TitusSMP Supporters",
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
