@@ -1,7 +1,7 @@
 const API = "https://storefront-api.fourthwall.com/v1";
 const STORE = "titussmp.net";
 const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type"};
-const json = (data,status=200) => new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8",...cors}});
+const json = (data,status=200,extra={}) => new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8",...cors,...extra}});
 async function fw(path,token,init={}) {
   const u = new URL(API+path); u.searchParams.set("storefront_token",token);
   const r = await fetch(u,{...init,headers:{"Accept":"application/json",...(init.body?{"Content-Type":"application/json"}:{}),...(init.headers||{})}});
@@ -27,7 +27,7 @@ async function sessionKey(env){const h=await crypto.subtle.digest("SHA-256",new 
 function url64(a){return btoa(String.fromCharCode(...new Uint8Array(a))).replace(/=/g,"").replace(/\\+/g,"-").replace(/\\//g,"_");}
 async function signed(p,env){return url64(await crypto.subtle.sign("HMAC",await sessionKey(env),new TextEncoder().encode(p)));}
 function token(req){return (req.headers.get("Cookie")||"").split(";").map(x=>x.trim()).find(x=>x.startsWith("titus_admin="))?.slice(12)||"";}
-async function isAdmin(req,env){if(!env.ADMIN_PASSWORD||!env.DATA)return false;const [p,s]=token(req).split(".");if(!p||!s||await signed(p,env)!==s)return false;try{return JSON.parse(atob(p.replace(/-/g,"+").replace(/_/g,"/"))).exp>Date.now()}catch{return false}}
+async function isAdmin(req,env){if(!env.ADMIN_PASSWORD||!env.DATA)return false;const [p,s]=token(req).split(".");if(!p||!s||await signed(p,env)!==s)return false;try{return JSON.parse(atob((p.replace(/-/g,"+").replace(/_/g,"/"))+"=".repeat((4-p.length%4)%4))).exp>Date.now()}catch{return false}}
 async function getUpdates(env){return await env.DATA.get("announcements",{type:"json"})||[];}
 
 export default {async fetch(request,env){
