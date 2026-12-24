@@ -46,8 +46,6 @@ jobs:
 
       - name: Prepare Android signing key
         if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/titussmp-release.jks"
           echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/titussmp-release.jks" >> "$GITHUB_ENV"
@@ -57,7 +55,6 @@ jobs:
 
       - name: Build signed release APK and Play Store bundle
         if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' && env.ANDROID_KEYSTORE_PASSWORD != '' && env.ANDROID_KEY_ALIAS != '' && env.ANDROID_KEY_PASSWORD != '' }}
-        env:
         run: gradle --no-daemon -p android assembleRelease bundleRelease
 
       - name: Upload Android builds
